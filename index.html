@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Automation using GSM</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Full Screen Loader Overlay -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications Placeholder -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Background UI Elements -->
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Application Authentication Section -->
+        <section id="auth-section" class="card glass">
+            <header>
+                <h1>Home Automation</h1>
+                <p>using GSM</p>
+            </header>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username" value="anurag121212" required>
+                </div>
+                <div class="input-group">
+                    <label>Adafruit IO Key</label>
+                    <input type="password" id="api-key" placeholder="Enter API Key" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Connect</button>
+            </form>
+        </section>
+
+        <!-- Dashboard Section (SPA behavior) -->
+        <section id="dashboard-section" class="dashboard hidden">
+            <header class="flex-between">
+                <div>
+                    <h1>Home Automation</h1>
+                    <p>using GSM | User: <span id="display-user" class="text-primary"></span></p>
+                </div>
+                <button class="btn btn-danger" id="logout-btn">Logout</button>
+            </header>
+
+            <!-- Cards will be dynamically injected here to avoid repetition -->
+            <div class="lights-grid" id="lights-grid">
+                
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
